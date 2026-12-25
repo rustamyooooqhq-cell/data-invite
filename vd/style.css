@@ -1,0 +1,166 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 25%, #2b2349 0%, #171329 70%);
+  color: #f7efe6;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 440px;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* 1. Конверт по центру и компактного размера */
+#screen-envelope.envelope-box {
+  min-height: calc(100dvh - 32px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+#screen-envelope.envelope-box.active {
+  display: flex;
+}
+
+.envelope-btn {
+  display: block;
+  width: min(78vw, 290px);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s ease;
+}
+
+.envelope-btn:active {
+  transform: scale(0.96);
+}
+
+.envelope-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1.03);
+}
+
+/* 2–4. Карточки письма, выбора даты и отказа */
+.card {
+  background: rgba(255, 250, 244, 0.96);
+  color: #1f1a24;
+  border-radius: 22px;
+  padding: 24px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.card p {
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+.letter {
+  white-space: pre-line;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 24px;
+  line-height: 1.45;
+  min-height: 140px;
+}
+
+.cursor::after {
+  content: "|";
+  margin-left: 2px;
+  animation: blink 0.9s infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button {
+  flex: 1;
+  border: 0;
+  border-radius: 14px;
+  padding: 13px 16px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-yes {
+  background: #8f1d2c;
+  color: #fff;
+}
+
+.btn-no {
+  background: #e5ddd4;
+  color: #2a222b;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #d5c9bc;
+  border-radius: 12px;
+  padding: 11px 12px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+  color: #1f1a24;
+}
+
+textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 14px;
+  min-height: 20px;
+}

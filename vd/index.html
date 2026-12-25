@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Хочу позвать тебя на свидание</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <!-- 1. Конверт -->
+    <section id="screen-envelope" class="screen active envelope-box">
+      <button id="openEnvelope" class="envelope-btn" type="button" aria-label="Открыть письмо">
+        <img src="Rustam.jpeg" alt="Конверт с печатью для открытия письма" class="envelope-img" />
+      </button>
+    </section>
+
+    <!-- 2. Письмо + Да / Нет -->
+    <section id="screen-letter" class="screen card">
+      <div id="letterText" class="letter cursor"></div>
+      <div id="choiceBlock" style="display: none;">
+        <div class="actions">
+          <button id="btnYes" class="btn-yes" type="button">Да</button>
+          <button id="btnNo" class="btn-no" type="button">Нет</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Приглашение и выбор даты/времени -->
+    <section id="screen-date" class="screen card">
+      <h2>Приглашаю тебя на свидание</h2>
+      <p id="dateInviteText">Выбери удобное время:</p>
+
+      <form id="dateForm">
+        <label for="dateInput">Дата</label>
+        <input id="dateInput" type="date" required />
+
+        <label for="timeInput">Время</label>
+        <input id="timeInput" type="time" required />
+
+        <label for="commentInput">Пожелание (необязательно)</label>
+        <textarea id="commentInput" rows="2" placeholder="Например: хочу тихое место"></textarea>
+
+        <div class="actions">
+          <button id="btnSendTg" class="btn-yes" type="submit">Отправить в Telegram</button>
+        </div>
+        <div id="statusText" class="note">Откроется Telegram с готовым сообщением для меня.</div>
+      </form>
+    </section>
+
+    <!-- 4. Если нажала Нет -->
+    <section id="screen-no" class="screen card">
+      <h2>Всё понимаю</h2>
+      <p>Без давления. Если вдруг передумаешь — я на связи.</p>
+      <div class="actions">
+        <button id="btnBack" class="btn-no" type="button">Вернуться к письму</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
