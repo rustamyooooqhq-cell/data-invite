@@ -32,7 +32,7 @@ const statusEl =
   document.querySelector("#screen-date .note, #screen-date .status");
 
 const LETTER_MESSAGE =
-  "Привет! Хочу позвать тебя на свидание. Если тебе будет комфортно, выбери удобный день и время.";
+  "Привет! это я рустам Хочу позвать тебя на свидание. Если тебе будет комфортно, выбери удобный день и время.";
 
 let isSendingDate = false;
 let typingTimer = null;
